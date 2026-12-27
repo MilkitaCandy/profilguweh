@@ -26,25 +26,6 @@ const PLAYLIST = [
   },
 ]
 
-const OBJECT_ITEMS = [
-  {
-    id: 'obj-01',
-    caption: '01 / CETAK FOTO',
-    src: '/images/obj-01.jpg',
-    alt: 'Cetak foto polaroid pantai',
-    fallback:
-      'linear-gradient(145deg, #E6E3DC 0%, #C8D6E2 42%, #D49A6A 72%, #3D5B73 100%)',
-  },
-  {
-    id: 'obj-02',
-    caption: '02 / JURNAL KAIN',
-    src: '/images/obj-02.jpg',
-    alt: 'Buku catatan kain hijau toska',
-    fallback:
-      'linear-gradient(145deg, #217375 0%, #114C4E 55%, #092B2C 100%)',
-  },
-]
-
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
   const mins = Math.floor(seconds / 60)
@@ -76,14 +57,12 @@ export default function ArchiveCollection() {
     setImgError((prev) => ({ ...prev, [key]: true }))
   }
 
-  // Sinkronkan volume ke elemen <audio>
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = effectiveVolume
     }
   }, [effectiveVolume])
 
-  // Putar otomatis ketika pindah lagu jika sebelumnya sedang playing
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
@@ -177,7 +156,6 @@ export default function ArchiveCollection() {
         },
       })
 
-      // Parallax halus antara foto, player miring, dan badge 2112
       const mm = gsap.matchMedia()
       mm.add('(min-width: 1024px)', () => {
         gsap.to('.col-player-parallax', {
@@ -211,7 +189,6 @@ export default function ArchiveCollection() {
       ref={sectionRef}
       className="relative w-full overflow-x-clip bg-[#5B090C] px-5 pt-14 pb-20 text-white sm:px-10 sm:pt-18 sm:pb-28 lg:px-14"
     >
-      {/* Elemen audio HTML5 tersembunyi */}
       <audio
         ref={audioRef}
         src={currentTrack.audioSrc}
@@ -244,82 +221,31 @@ export default function ArchiveCollection() {
         </div>
 
         {/* Split Asimetris 12 Kolom */}
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
           {/* Kolom Kiri (5 Kolom) */}
-          <div className="flex flex-col justify-between lg:col-span-5">
-            <div>
-              {/* Eyebrow */}
-              <div className="col-fade flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-white/80 uppercase sm:text-[11px]">
-                <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#F05252]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F05252]/70" />
-                </span>
-                <span>ARCHIVE PICKS</span>
-              </div>
-
-              {/* Headline 3 Baris Campuran Anton + Playfair Italic */}
-              <h2 className="col-fade mt-5 text-[clamp(3.3rem,6.5vw,5.4rem)] leading-[0.94] tracking-[-0.015em]">
-                <span className="font-display block text-white">Who Knows</span>
-                <span className="font-serif block font-normal italic text-white/75">
-                  Where Life
-                </span>
-                <span className="font-display block text-white">
-                  Will Take <span className="text-[#F05252] uppercase">YOU</span>
-                </span>
-              </h2>
-
-              {/* Kutipan Singkat */}
-              <p className="col-fade mt-6 max-w-[330px] text-[13px] leading-[1.6] text-white/80 sm:text-[14px]">
-                “Life becomes lighter when you understand that there are no wrong
-                decisions, because every choice simply takes you exactly where
-                you’re meant to go.”
-              </p>
-
-              {/* CTA Pill */}
-              <div className="col-fade mt-7">
-                <a
-                  href="#gallery"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F05252] px-5 py-2.5 text-[10px] font-bold tracking-[0.14em] text-[#1C0405] uppercase transition duration-300 hover:-translate-y-0.5 hover:bg-[#FF6B6B] sm:text-[11px]"
-                >
-                  <span>LIHAT KOLEKSI</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
+          <div className="flex flex-col justify-center lg:col-span-5">
+            <div className="col-fade flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-white/80 uppercase sm:text-[11px]">
+              <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#F05252]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F05252]/70" />
+              </span>
+              <span>ARCHIVE PICKS</span>
             </div>
 
-            {/* 2 Thumbnail Objek Pilihan */}
-            <div className="col-fade mt-12 sm:mt-14">
-              <div className="mb-3 flex items-center justify-between text-[9.5px] font-semibold tracking-[0.14em] text-white/75 uppercase sm:text-[10px]">
-                <span>OBJEK PILIHAN</span>
-                <span>01—02 / ARSIP</span>
-              </div>
+            <h2 className="col-fade mt-5 text-[clamp(3.3rem,6.5vw,5.4rem)] leading-[0.94] tracking-[-0.015em]">
+              <span className="font-display block text-white">Who Knows</span>
+              <span className="font-serif block font-normal italic text-white/75">
+                Where Life
+              </span>
+              <span className="font-display block text-white">
+                Will Take <span className="text-[#F05252] uppercase">YOU</span>
+              </span>
+            </h2>
 
-              <div className="grid max-w-[440px] grid-cols-2 gap-6 sm:gap-12">
-                {OBJECT_ITEMS.map((item) => (
-                  <figure key={item.id} className="group cursor-pointer">
-                    <div
-                      className="aspect-square w-full overflow-hidden rounded-[6px] bg-white p-2 shadow-[0_14px_30px_rgba(0,0,0,0.28)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
-                    >
-                      <div
-                        className="h-full w-full overflow-hidden rounded-[3px]"
-                        style={{ background: item.fallback }}
-                      >
-                        {!imgError[item.id] && (
-                          <img
-                            src={item.src}
-                            alt={item.alt}
-                            onError={() => markError(item.id)}
-                            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                          />
-                        )}
-                      </div>
-                    </div>
-                    <figcaption className="mt-2.5 text-[9.5px] font-semibold tracking-[0.12em] text-white/80 uppercase sm:text-[10px]">
-                      {item.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
+            <p className="col-fade mt-6 max-w-[330px] text-[13px] leading-[1.6] text-white/80 sm:text-[14px]">
+              “Life becomes lighter when you understand that there are no wrong
+              decisions, because every choice simply takes you exactly where
+              you’re meant to go.”
+            </p>
           </div>
 
           {/* Kolom Kanan (7 Kolom) — Kolase Foto + Music Player Miring + Badge 2112 */}
@@ -343,13 +269,11 @@ export default function ArchiveCollection() {
                 )}
               </div>
 
-              {/* Kartu Music Player Miring (Interaktif Beneran) */}
+              {/* Kartu Music Player Miring */}
               <div className="col-player-parallax relative z-20 mx-auto -mt-12 w-[250px] sm:absolute sm:-top-5 sm:-right-8 sm:mx-0 sm:mt-0 sm:w-[248px] lg:-right-24 lg:w-[265px]">
                 <div className="rotate-[5deg] rounded-[28px] border border-white/15 bg-[#09090B]/95 p-3.5 text-white shadow-[0_28px_65px_rgba(0,0,0,0.6)] backdrop-blur-md transition-transform duration-500 ease-out hover:rotate-[1deg] sm:rotate-[8deg]">
-                  {/* Garis Notch Atas ala Ponsel */}
                   <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/80" />
 
-                  {/* Cover Lagu */}
                   <div
                     className="relative aspect-square w-full overflow-hidden rounded-[14px]"
                     style={{ background: currentTrack.fallbackCover }}
@@ -364,7 +288,6 @@ export default function ArchiveCollection() {
                         }`}
                       />
                     )}
-                    {/* Indikator kecil sedang diputar */}
                     {isPlaying && (
                       <div className="absolute bottom-2.5 left-2.5 flex items-end gap-[3px] rounded-full bg-black/55 px-2 py-1 backdrop-blur-sm">
                         <span className="h-2.5 w-[2.5px] animate-pulse rounded-full bg-[#F05252]" />
@@ -374,7 +297,6 @@ export default function ArchiveCollection() {
                     )}
                   </div>
 
-                  {/* Baris Info Kecil + Like */}
                   <div className="mt-3 flex items-center justify-between gap-2 px-0.5">
                     <div className="min-w-0">
                       <p className="truncate text-[11px] font-semibold text-white/95">
@@ -410,7 +332,6 @@ export default function ArchiveCollection() {
                     </button>
                   </div>
 
-                  {/* Progress / Seek Bar */}
                   <div className="mt-3 px-0.5">
                     <div className="relative flex h-3 items-center">
                       <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/25">
@@ -436,7 +357,6 @@ export default function ArchiveCollection() {
                     </div>
                   </div>
 
-                  {/* Kontrol Prev / Play-Pause / Next */}
                   <div className="mt-2.5 flex items-center justify-center gap-6">
                     <button
                       type="button"
@@ -478,7 +398,6 @@ export default function ArchiveCollection() {
                     </button>
                   </div>
 
-                  {/* Volume Slider */}
                   <div className="mt-3.5 flex items-center gap-2 px-1 pb-1">
                     <button
                       type="button"
@@ -523,7 +442,6 @@ export default function ArchiveCollection() {
                     </svg>
                   </div>
 
-                  {/* Pesan kecil jika file MP3 belum ditaruh */}
                   {audioError && (
                     <p className="mt-1.5 text-center text-[9px] leading-snug text-[#FF9B9B]">
                       {audioError}
@@ -542,9 +460,8 @@ export default function ArchiveCollection() {
               </div>
             </div>
 
-            {/* Micro Caption Kanan Bawah */}
             <p className="mt-2 text-right text-[9.5px] font-semibold tracking-[0.16em] text-white/75 uppercase sm:mt-4 sm:text-[10px]">
-              FIG. 07 / Klub Kenyataan
+              FIG. 07 / POTRET SIANG
             </p>
           </div>
         </div>

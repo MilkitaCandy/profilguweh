@@ -81,26 +81,26 @@ const FILMS = [
   {
     id: '07',
     indexLabel: '07 / 08',
-    genre: 'DRAMA',
-    title: 'Aftersun',
-    year: '2022',
+    genre: 'Romcom',
+    title: 'Forest Gump',
+    year: '1994',
     src: '/images/film-07.jpg',
-    alt: 'Ilustrasi Aftersun',
+    alt: 'Ilustrasi Forest Gump',
     fallback:
       'linear-gradient(135deg, #1E7B9C 0%, #3BB2C9 45%, #EAB308 75%, #C9A173 100%)',
-    note: 'Tulis catatan singkatmu tentang film ini—adegan, suasana, atau kenapa tetap kepikiran lama setelah kredit selesai.',
+    note: 'Sejarah Amerika Serikat dari tahun 1950-an hingga 1970-an terungkap dari sudut pandang seorang pria Alabama dengan IQ 75, yang mendambakan bersatu kembali dengan kekasih masa kecilnya.',
   },
   {
     id: '08',
     indexLabel: '08 / 08',
-    genre: 'FIKSI ILMIAH',
-    title: 'Arrival',
-    year: '2016',
-    src: '/images/film-08.jpg',
-    alt: 'Ilustrasi Arrival',
+    genre: 'Romance',
+    title: 'The NoteBook',
+    year: '2004',
+    src: '/images/film-08.jpeg',
+    alt: 'Ilustrasi The NoteBook',
     fallback:
       'linear-gradient(180deg, #8EA4AD 0%, #C9D2C8 35%, #5A6B70 62%, #2C3029 100%)',
-    note: 'Tulis catatan singkatmu tentang film ini—adegan, suasana, atau kenapa tetap kepikiran lama setelah kredit selesai.',
+    note: 'Seorang pria lanjut usia membacakan kepada seorang wanita penderita demensia kisah tentang dua kekasih muda yang kisah cintanya terancam oleh perbedaan kelas sosial mereka.',
   },
 ]
 

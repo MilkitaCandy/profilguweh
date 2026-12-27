@@ -116,7 +116,7 @@ export default function JourneySpread() {
             {/* Background Lanskap */}
             {!imgError['bg'] && (
               <img
-                src="/images/journey-bg.png"
+                src="/images/journey-bg.avif"
                 alt="Pagi berkabut di dataran tinggi"
                 onError={() => markError('bg')}
                 className="h-full w-full object-cover object-center"
