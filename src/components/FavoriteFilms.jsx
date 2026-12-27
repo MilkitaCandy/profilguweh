@@ -9,8 +9,8 @@ const FILMS = [
   {
     id: '01',
     indexLabel: '01 / 08',
-    genre: 'ROMANCE',
-    title: 'SORE',
+    genre: 'Romance',
+    title: 'Sore',
     year: '2025',
     src: '/images/film-01.webp',
     alt: 'Ilustrasi Sore',
@@ -21,8 +21,8 @@ const FILMS = [
   {
     id: '02',
     indexLabel: '02 / 08',
-    genre: 'ROMANCE',
-    title: 'YOUR NAME',
+    genre: 'Romance',
+    title: 'Your Name',
     year: '2016',
     src: '/images/film-02.jpg',
     alt: 'Ilustrasi YOUR NAME',
@@ -33,50 +33,50 @@ const FILMS = [
   {
     id: '03',
     indexLabel: '03 / 08',
-    genre: 'ANIMASI',
-    title: 'Spirited Away',
-    year: '2001',
+    genre: 'Series Fantasy',
+    title: 'Game of Thrones',
+    year: '2011',
     src: '/images/film-03.jpg',
-    alt: 'Ilustrasi Spirited Away',
+    alt: 'Ilustrasi Game of Thrones',
     fallback:
       'linear-gradient(180deg, #54819B 0%, #D99B58 40%, #2C5F7A 72%, #1B2936 100%)',
-    note: 'Tulis catatan singkatmu tentang film ini—adegan, suasana, atau kenapa tetap kepikiran lama setelah kredit selesai.',
+    note: 'Di benua mitos Westeros, beberapa keluarga kuat bertarung memperebutkan kendali atas Tujuh Kerajaan. Saat konflik meletus di kerajaan manusia, musuh kuno bangkit sekali lagi untuk mengancam mereka semua. Sementara itu, para pewaris terakhir dari dinasti yang baru saja digulingkan berencana untuk merebut kembali tanah air mereka dari seberang Laut Sempit.',
   },
   {
     id: '04',
     indexLabel: '04 / 08',
-    genre: 'KOMEDI',
-    title: 'The Grand Budapest Hotel',
-    year: '2014',
+    genre: 'Fantasy',
+    title: 'The Lord of the Rings',
+    year: '2002',
     src: '/images/film-04.jpg',
-    alt: 'Ilustrasi The Grand Budapest Hotel',
+    alt: 'Ilustrasi The Lord of the Rings',
     fallback:
       'linear-gradient(180deg, #E3D7DA 0%, #D48A9B 45%, #A64D63 75%, #4C2531 100%)',
-    note: 'Tulis catatan singkatmu tentang film ini—adegan, suasana, atau kenapa tetap kepikiran lama setelah kredit selesai.',
+    note: 'Seorang hobbit yang enggan mewarisi cincin terkutuk dan bergabung dengan delapan sahabatnya dalam sebuah misi berbahaya untuk menghancurkannya, kemudian menghadapi pengaruh buruk benda itu sendirian ketika persahabatan mereka retak akibat pengejaran dan godaan batin.',
   },
   {
     id: '05',
     indexLabel: '05 / 08',
-    genre: 'ROMANSA',
-    title: 'In the Mood for Love',
-    year: '2000',
+    genre: 'Series Drama',
+    title: 'Chernobyl',
+    year: '2019',
     src: '/images/film-05.jpg',
-    alt: 'Ilustrasi In the Mood for Love',
+    alt: 'Ilustrasi Chernobyl',
     fallback:
       'linear-gradient(135deg, #274D32 0%, #7F1D1D 45%, #B45309 75%, #1E110E 100%)',
-    note: 'Tulis catatan singkatmu tentang film ini—adegan, suasana, atau kenapa tetap kepikiran lama setelah kredit selesai.',
+    note: 'Pada bulan April 1986, kota Chernobyl di Uni Soviet mengalami salah satu bencana nuklir terburuk dalam sejarah umat manusia. Akibatnya, banyak pahlawan mempertaruhkan nyawa mereka di hari-hari, minggu-minggu, dan bulan-bulan berikutnya.',
   },
   {
     id: '06',
     indexLabel: '06 / 08',
-    genre: 'PETUALANGAN',
-    title: 'The Secret Life of Walter Mitty',
-    year: '2013',
+    genre: 'Drama',
+    title: 'Green Book',
+    year: '2018',
     src: '/images/film-06.jpg',
-    alt: 'Ilustrasi The Secret Life of Walter Mitty',
+    alt: 'Ilustrasi Green Book',
     fallback:
       'linear-gradient(180deg, #4376A3 0%, #2C8A99 42%, #7D8753 72%, #3D4238 100%)',
-    note: 'Tulis catatan singkatmu tentang film ini—adegan, suasana, atau kenapa tetap kepikiran lama setelah kredit selesai.',
+    note: 'Seorang penjaga keamanan keturunan Italia-Amerika dari kelas pekerja menjadi sopir bagi seorang pianis klasik Afrika-Amerika dalam tur keliling berbagai tempat pertunjukan di Amerika Selatan pada tahun 1960-an.',
   },
   {
     id: '07',
@@ -282,7 +282,7 @@ export default function FavoriteFilms() {
 
         {/* Catatan Bawah */}
         <p className="films-head mt-2 text-[9px] font-medium tracking-[0.14em] text-white/45 uppercase sm:text-[10px]">
-          08 FILM / ILUSTRASI ORISINAL, BUKAN POSTER RESMI
+          08 Film & Series
         </p>
       </div>
 
